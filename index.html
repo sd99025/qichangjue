@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>氣場覺｜台灣草本空間香氛噴霧・隨身的情緒換氣閥</title>
+  <meta name="description" content="專為忙碌日常設計的無酒精木質草本空間噴霧，融合台灣肖楠、高山檜木、艾草與醒目薰衣草精油，用3秒鐘的深呼吸把台灣森林帶在身邊。" />
+  
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 載入 Google Fonts: Noto Serif TC (典雅襯線標題) 與 Noto Sans TC / Inter (清晰易讀內文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- 自訂 Tailwind 設定與設計令牌 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#111814', // 墨黑底色
+              900: '#1B3022', // 主色調：深森林綠
+              800: '#243E2D',
+              700: '#2F4F3A',
+              100: '#E8EFEA',
+            },
+            paper: {
+              50: '#FBF9F5',
+              100: '#F7F5F0', // 暖米白紙感背景
+              200: '#EBE6DC',
+            },
+            gold: {
+              400: '#D4B475',
+              500: '#C5A059', // 香檳霧金點綴
+              600: '#A68341',
+            },
+            line: {
+              500: '#06C755',
+              600: '#05B34C',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          animation: {
+            'breathe': 'breathe 7s ease-in-out infinite',
+            'mist-float': 'mistFloat 9s ease-in-out infinite',
+          },
+          keyframes: {
+            breathe: {
+              '0%, 100%': { transform: 'scale(1)', opacity: '0.35' },
+              '50%': { transform: 'scale(1.12)', opacity: '0.6' },
+            },
+            mistFloat: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 細膩紙張紋理質感 */
+    .bg-paper-texture {
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(27, 48, 34, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    
+    /* 隱藏水平滾動並優化字體渲染 */
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-dark {
+      background: rgba(27, 48, 34, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-paper-100 text-forest-950 font-sans leading-relaxed selection:bg-gold-500 selection:text-white">
+
+  <!-- =====================================================================
+       1. 頂部導覽列 (Sticky Header)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper-50/90 backdrop-blur-md border-b border-forest-900/10 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- 左側品牌標誌：中式幾何印章 SVG + 品牌名稱 -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-forest-900 flex items-center justify-center border border-gold-500/60 shadow-sm group-hover:scale-105 transition-transform">
+          <!-- 簡約中式篆書印章感線條徽章 -->
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M12 6v12M8 9h8M7 14h10M9 6.5c0 2-1.5 3.5-3 4.5M15 6.5c0 2 1.5 3.5 3 4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.2em] text-forest-900 block leading-none">氣場覺</span>
+          <span class="text-[10px] tracking-[0.22em] text-gold-600 uppercase mt-1 block">Aura Sense</span>
+        </div>
+      </a>
+
+      <!-- 右側導覽連結 (桌機版顯示) -->
+      <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-forest-900/80">
+        <a href="#philosophy" class="hover:text-gold-600 transition-colors">品牌理念</a>
+        <a href="#ingredients" class="hover:text-gold-600 transition-colors">四大植萃</a>
+        <a href="#rituals" class="hover:text-gold-600 transition-colors">使用情境</a>
+        <a href="#reviews" class="hover:text-gold-600 transition-colors">真實口碑</a>
+      </nav>
+
+      <!-- 加入 LINE 諮詢膠囊按鈕 -->
+      <div class="flex items-center gap-2">
+        <a href="#line-cta" class="inline-flex items-center gap-2 bg-forest-900 hover:bg-forest-800 text-paper-50 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium border border-gold-500/40 shadow-sm transition-all active:scale-95">
+          <span class="w-2 h-2 rounded-full bg-line-500 animate-pulse"></span>
+          <span>加入 LINE 諮詢</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. 主視覺區塊 (Hero Section)
+  ====================================================================== -->
+  <section class="relative bg-forest-950 text-paper-50 overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 lg:py-32">
+    <!-- 背景動態呼吸光暈與森林微光漸層 -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-forest-800/60 blur-3xl animate-breathe"></div>
+      <div class="absolute top-1/3 right-0 w-[28rem] h-[28rem] rounded-full bg-gold-500/10 blur-3xl animate-breathe" style="animation-delay: 2.5s;"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-900/30 to-forest-950"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- 左側文字文案區 -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6 sm:space-y-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-900/90 border border-gold-500/30 text-gold-400 text-xs sm:text-sm tracking-widest">
+            <span>無酒精水基配方</span>
+            <span class="text-gold-500/50">•</span>
+            <span>台灣在地森林植萃</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.3] tracking-wide text-paper-50">
+            把整座台灣森林，<br class="hidden sm:inline" />
+            裝進隨身的<span class="text-gold-400">情緒換氣閥</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-paper-100/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            專為忙碌日常設計的無酒精木質草本空間噴霧｜<br class="hidden sm:inline" />
+            <span class="text-gold-400 font-normal">台灣肖楠・高山檜木・艾草・醒目薰衣草</span><br />
+            不用點火煙燻，3 秒鐘深呼吸，為自己劃出不被打擾的安靜結界。
+          </p>
+
+          <!-- 主要行動呼籲按鈕組 -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <!-- 開啟 LINE 官方帳號 -->
+            <a href="https://line.me/R/ti/p/@qichangjue" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-line-500 hover:bg-line-600 text-white font-medium text-base px-8 py-4 rounded-2xl shadow-lg shadow-line-500/20 transition-all hover:-translate-y-0.5 active:scale-95">
+              <!-- LINE SVG Icon -->
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span>立即加入 LINE 諮詢訂購</span>
+            </a>
+
+            <!-- 一鍵複製 LINE ID -->
+            <button onclick="copyLineId()" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-900/90 hover:bg-forest-800 text-paper-50 border border-gold-500/40 px-6 py-4 rounded-2xl text-sm sm:text-base transition-all active:scale-95">
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>複製 ID：<strong class="text-gold-400 font-medium tracking-wider">@qichangjue</strong></span>
+            </button>
+          </div>
+
+          <p class="text-xs text-paper-200/60 tracking-wide">
+            ※ 專人一對一線上服務・支援全台超商取貨付款（100ml 正裝瓶）
+          </p>
+        </div>
+
+        <!-- 右側擬真高級產品光影主視覺 (純 CSS + SVG 精緻擬真瓶身) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 sm:w-80 h-96 sm:h-[26rem] rounded-3xl glass-dark p-6 flex flex-col items-center justify-center shadow-2xl animate-mist-float">
+            <!-- 裝飾角落金線 -->
+            <div class="absolute top-3 left-3 w-4 h-4 border-t border-l border-gold-500/50 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-4 h-4 border-t border-r border-gold-500/50 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-gold-500/50 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-gold-500/50 rounded-br-lg"></div>
+
+            <!-- 背景山巒與霧氣 SVG -->
+            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 300 400" fill="none">
+              <circle cx="150" cy="160" r="95" fill="url(#moonGlow)" />
+              <path d="M0 320 Q 80 250, 160 300 T 300 280 L 300 400 L 0 400 Z" fill="#C5A059" fill-opacity="0.25"/>
+              <path d="M0 350 Q 110 290, 210 340 T 300 320 L 300 400 L 0 400 Z" fill="#1B3022" fill-opacity="0.8"/>
+              <defs>
+                <radialGradient id="moonGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 160) rotate(90) scale(95)">
+                  <stop stop-color="#D4B475"/>
+                  <stop offset="1" stop-color="#1B3022" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <!-- 擬真「氣場覺」100ml 霧面噴霧瓶身 -->
+            <div class="relative z-10 flex flex-col items-center">
+              <!-- 微米水霧擴散效果 -->
+              <div class="absolute -top-6 -right-12 flex items-center gap-1 opacity-70">
+                <span class="w-1 h-1 rounded-full bg-gold-400 animate-ping"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-paper-50/60"></span>
+                <span class="w-1 h-1 rounded-full bg-paper-50/40"></span>
+              </div>
+
+              <!-- 噴頭蓋 -->
+              <div class="w-11 h-12 rounded-t-lg bg-gradient-to-r from-stone-200 via-white to-stone-300 shadow-md border-b border-stone-300"></div>
+              <!-- 瓶頸環 -->
+              <div class="w-12 h-2.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+              <!-- 瓶身主體 (霧面暖白瓶＋質感貼標) -->
+              <div class="w-28 sm:w-32 h-52 sm:h-56 rounded-2xl bg-gradient-to-br from-stone-100 via-paper-50 to-stone-300 shadow-[0_20px_35px_rgba(0,0,0,0.45)] flex items-center justify-center p-2.5 relative overflow-hidden">
+                <!-- 瓶身左側高光 -->
+                <div class="absolute top-0 left-2 w-2.5 h-full bg-white/60 blur-[1px]"></div>
+                
+                <!-- 品牌正面標籤設計 -->
+                <div class="w-full h-40 rounded-xl bg-paper-100 border border-forest-900/15 px-3 py-4 flex flex-col justify-between items-center text-center shadow-inner">
+                  <span class="text-[9px] tracking-[0.25em] text-gold-600 uppercase">Aura Sense</span>
+                  <div class="my-auto">
+                    <p class="font-serif text-xl font-bold text-forest-900 tracking-[0.25em] pl-1">氣場覺</p>
+                    <div class="w-8 h-[1px] bg-gold-500 mx-auto my-2"></div>
+                    <p class="text-[10px] text-forest-800 tracking-widest">空間香氛噴霧</p>
+                  </div>
+                  <p class="text-[8px] text-forest-900/60 tracking-wider">台灣肖楠・檜木・艾草<br/>100ml e</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="relative z-10 mt-5 text-xs text-gold-400/90 tracking-[0.2em]">
+              100ml 隨身輕巧瓶・微米細緻水霧
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 品牌理念與無煙淨化觀 (Brand Philosophy)
+  ====================================================================== -->
+  <section id="philosophy" class="py-20 sm:py-28 bg-paper-texture">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <span class="text-xs font-semibold tracking-[0.25em] text-gold-600 uppercase">Brand Philosophy</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900">
+          不點火煙燻、不靠濃烈香水掩蓋<br />重新定義現代人的「無煙淨化」
+        </h2>
+        <div class="w-12 h-0.5 bg-gold-500 mx-auto my-4"></div>
+        <p class="text-forest-900/75 text-base sm:text-lg leading-relaxed">
+          35 歲以後，我們每天在家庭、職場與各種場合之間切換角色。<br class="hidden sm:inline" />
+          「氣場覺」不是迷信，而是一種<strong>覺察自己呼吸與空間狀態的生活態度</strong>——<br class="hidden sm:inline" />
+          只要輕按兩下，用森林木質氣息幫忙碌的思緒踩下煞車。
+        </p>
+      </div>
+
+      <!-- 三大安心承諾卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- 卡片 1 -->
+        <div class="bg-paper-50 rounded-2xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">無酒精水基溫和配方</h3>
+          <p class="text-sm sm:text-base text-forest-900/75 leading-relaxed">
+            捨棄市售香氛常見的高濃度刺激性酒精，採用純水與植物來源增溶劑。噴在枕頭、床單或大衣外套上，溫和不嗆鼻、不傷布料也不留水痕。
+          </p>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="bg-paper-50 rounded-2xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">台灣合格生技廠製造</h3>
+          <p class="text-sm sm:text-base text-forest-900/75 leading-relaxed">
+            非來路不明的手工分裝水，由高雄合格專業生技廠規範生產，全成分透明標示、具備完整生產批號與 3 年效期，給重視安全的妳最高標準把關。
+          </p>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="bg-paper-50 rounded-2xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-900 mb-3">空間與織品專用守護</h3>
+          <p class="text-sm sm:text-base text-forest-900/75 leading-relaxed">
+            專為居家空氣、玄關、飯店房間與床單衣物設計。因富含純植物精油成分，我們也貼心提醒避免直接噴灑於人體肌膚或毛小孩身上。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 四大台灣植萃成分解析 (Botanical Ingredients)
+  ====================================================================== -->
+  <section id="ingredients" class="py-20 sm:py-28 bg-forest-900 text-paper-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <span class="text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">Botanical Formula</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold">
+          四重台灣森林植萃交織<br />聞得到層次的天然木質草本調
+        </h2>
+        <p class="text-paper-100/75 text-base">
+          不走甜膩花果香，而是彷彿走進清晨台灣高山霧林的乾淨、沉穩與踏實。
+        </p>
+      </div>
+
+      <!-- 四格植萃卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 成分 1：台灣肖楠 -->
+        <div class="rounded-2xl bg-forest-950/60 border border-gold-500/25 p-6 sm:p-7 flex flex-col justify-between hover:border-gold-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-gold-500/15 text-gold-400">沉穩後調</span>
+              <span class="font-serif text-2xl text-gold-500/40 font-bold">01</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-paper-50 mb-1">台灣肖楠</h3>
+            <p class="text-xs text-gold-400/80 italic mb-4 font-sans">Calocedrus Formosana</p>
+            <p class="text-sm text-paper-100/80 leading-relaxed">
+              台灣特有珍貴神木級木質調，自帶溫潤厚實的天然木頭香氣，能瞬間撫平浮躁思緒，帶來極具安全感的踏實氛圍。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-50/10 text-xs text-paper-200/60">
+            氣息關鍵字：神木沉穩・定心踏實
+          </div>
+        </div>
+
+        <!-- 成分 2：台灣扁柏／檜木 -->
+        <div class="rounded-2xl bg-forest-950/60 border border-gold-500/25 p-6 sm:p-7 flex flex-col justify-between hover:border-gold-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-gold-500/15 text-gold-400">森林主調</span>
+              <span class="font-serif text-2xl text-gold-500/40 font-bold">02</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-paper-50 mb-1">台灣扁柏／檜木</h3>
+            <p class="text-xs text-gold-400/80 italic mb-4 font-sans">Chamaecyparis Obtusa</p>
+            <p class="text-sm text-paper-100/80 leading-relaxed">
+              同時融合扁柏葉萃取與木精油雙重精華，釋放清新的高山霧林芬多精，有效轉換密閉空間與空調房的沉悶空氣。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-50/10 text-xs text-paper-200/60">
+            氣息關鍵字：高山霧林・乾淨換氣
+          </div>
+        </div>
+
+        <!-- 成分 3：艾草精油 -->
+        <div class="rounded-2xl bg-forest-950/60 border border-gold-500/25 p-6 sm:p-7 flex flex-col justify-between hover:border-gold-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-gold-500/15 text-gold-400">淨化前調</span>
+              <span class="font-serif text-2xl text-gold-500/40 font-bold">03</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-paper-50 mb-1">艾草精油</h3>
+            <p class="text-xs text-gold-400/80 italic mb-4 font-sans">Artemisia Vulgaris Oil</p>
+            <p class="text-sm text-paper-100/80 leading-relaxed">
+              傳承百年的東方草本防護能量，微苦回甘的純粹草葉清香，不需要點火煙燻，就能把外在的混濁與煩躁隔絕在門外。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-50/10 text-xs text-paper-200/60">
+            氣息關鍵字：東方草本・無煙防護
+          </div>
+        </div>
+
+        <!-- 成分 4：醒目薰衣草 -->
+        <div class="rounded-2xl bg-forest-950/60 border border-gold-500/25 p-6 sm:p-7 flex flex-col justify-between hover:border-gold-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-gold-500/15 text-gold-400">柔和調和</span>
+              <span class="font-serif text-2xl text-gold-500/40 font-bold">04</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-paper-50 mb-1">醒目薰衣草精油</h3>
+            <p class="text-xs text-gold-400/80 italic mb-4 font-sans">Lavandula Hybrid Grosso</p>
+            <p class="text-sm text-paper-100/80 leading-relaxed">
+              溫潤柔和的草本花香，巧妙中和木質調的厚重感，讓整體香氣更圓潤舒心，特別適合睡前營造放鬆的休息氛圍。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-50/10 text-xs text-paper-200/60">
+            氣息關鍵字：柔和圓潤・睡前舒緩
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. 四大日常使用情境 (Daily Rituals - 互動切換)
+  ====================================================================== -->
+  <section id="rituals" class="py-20 sm:py-28 bg-paper-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+        <span class="text-xs font-semibold tracking-[0.25em] text-gold-600 uppercase">Daily Rituals</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900">
+          每天 3 秒鐘，在 4 個關鍵時刻為自己換氣
+        </h2>
+        <p class="text-forest-900/75 text-base">
+          點擊下方情境，看看「氣場覺」如何融入妳的日常生活：
+        </p>
+      </div>
+
+      <!-- 情境切換按鈕列 -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8" id="ritual-tabs">
+        <button onclick="selectRitual(0)" class="ritual-btn active-ritual p-4 rounded-2xl border text-left transition-all flex flex-col gap-1.5 bg-forest-900 text-paper-50 border-forest-900 shadow-md">
+          <span class="text-2xl">🏨</span>
+          <span class="font-serif font-bold text-base">出國住飯店</span>
+          <span class="text-xs opacity-75">外宿認床・進房換氣</span>
+        </button>
+
+        <button onclick="selectRitual(1)" class="ritual-btn p-4 rounded-2xl border text-left transition-all flex flex-col gap-1.5 bg-paper-50 text-forest-900 border-forest-900/15 hover:border-gold-500">
+          <span class="text-2xl">🌙</span>
+          <span class="font-serif font-bold text-base">睡前大腦關機</span>
+          <span class="text-xs opacity-75">思緒過載・枕邊儀式</span>
+        </button>
+
+        <button onclick="selectRitual(2)" class="ritual-btn p-4 rounded-2xl border text-left transition-all flex flex-col gap-1.5 bg-paper-50 text-forest-900 border-forest-900/15 hover:border-gold-500">
+          <span class="text-2xl">🏠</span>
+          <span class="font-serif font-bold text-base">進家門前切換</span>
+          <span class="text-xs opacity-75">玄關車上・情緒邊界</span>
+        </button>
+
+        <button onclick="selectRitual(3)" class="ritual-btn p-4 rounded-2xl border text-left transition-all flex flex-col gap-1.5 bg-paper-50 text-forest-900 border-forest-900/15 hover:border-gold-500">
+          <span class="text-2xl">🌿</span>
+          <span class="font-serif font-bold text-base">居家無煙淨化</span>
+          <span class="text-xs opacity-75">客廳臥室・乾淨清香</span>
+        </button>
+      </div>
+
+      <!-- 情境詳細內容展示卡片 -->
+      <div id="ritual-display" class="bg-paper-50 rounded-3xl p-7 sm:p-10 lg:p-12 border border-forest-900/10 shadow-sm transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-medium" id="ritual-badge">
+              情境一｜出國旅遊與商務外宿
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900" id="ritual-title">
+              一打開飯店房門，先把陌生冷氣味換成熟悉的台灣森林
+            </h3>
+            <p class="text-forest-900/80 text-base leading-relaxed" id="ritual-desc">
+              出國玩或出差住飯店，最怕一推開門迎面而來的空調悶味、或是換了環境導致晚上認床翻來覆去。放好行李第一件事，對著房間空氣與床單上方輕噴兩下，肖楠與檜木的沉穩木質調瞬間讓陌生空間變得安心熟悉。
+            </p>
+            <div class="pt-2">
+              <div class="p-4 rounded-2xl bg-paper-100 border-l-4 border-gold-500">
+                <p class="text-xs font-semibold text-gold-600 uppercase tracking-wider mb-1">建議噴灑方式</p>
+                <p class="text-sm text-forest-900 font-medium" id="ritual-tip">
+                  進房時朝房間中央與窗簾噴灑 2–3 下；睡前 10 分鐘往枕頭上方約 30 公分處輕噴 1–2 下，無酒精配方不留水漬。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側情境視覺插畫卡 -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-forest-900 text-paper-50 p-8 text-center space-y-4 relative overflow-hidden">
+              <div class="text-5xl" id="ritual-icon">🏨</div>
+              <p class="font-serif text-lg text-gold-400 tracking-wider" id="ritual-quote">
+                「行李箱裡一定要留一個位置給它，住飯店真的安心很多。」
+              </p>
+              <p class="text-xs text-paper-200/70">100ml 輕巧瓶身・可放入托運行李箱隨行</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. 真實口碑見證 (Testimonials)
+  ====================================================================== -->
+  <section id="reviews" class="py-20 sm:py-28 bg-paper-texture border-t border-forest-900/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <span class="text-xs font-semibold tracking-[0.25em] text-gold-600 uppercase">Real Feedback</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900">
+          她們的日常隨身儀式
+        </h2>
+        <p class="text-forest-900/75 text-base">
+          來自不同生活角色的真實使用回饋，沒有華麗辭藻，只有每天用得上的安心感。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- 見證 1：常飛出國旅遊者 -->
+        <div class="bg-paper-50 rounded-2xl p-7 border border-forest-900/10 shadow-sm flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-gold-500 text-sm">
+              ★★★★★
+            </div>
+            <p class="text-forest-900/85 text-base leading-relaxed">
+              「上次帶這瓶去日本住飯店超好用！一進房噴兩下那個肖楠跟檜木味超安心，完全蓋掉飯店冷氣的悶味。我平常出國很容易認床，這次居然連睡幾天都睡得很沉，回來想再幫我媽帶兩瓶！」
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-forest-900/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-900 text-gold-400 font-serif font-bold flex items-center justify-center text-sm">
+              林小姐
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">林小姐｜42 歲</p>
+              <p class="text-xs text-forest-900/60">外商企劃・常出國旅遊者</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 見證 2：護理師 -->
+        <div class="bg-paper-50 rounded-2xl p-7 border border-forest-900/10 shadow-sm flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-gold-500 text-sm">
+              ★★★★★
+            </div>
+            <p class="text-forest-900/85 text-base leading-relaxed">
+              「在醫院上班整天精神都很緊繃，以前回家總覺得全身沾滿藥水味跟疲憊感。現在我每天下班一上車第一件事，就是先拿這瓶出來噴兩下深呼吸，真的有一種把工作壓力留在車門外的感覺。」
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-forest-900/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-900 text-gold-400 font-serif font-bold flex items-center justify-center text-sm">
+              陳姐姐
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">陳姐姐｜48 歲</p>
+              <p class="text-xs text-forest-900/60">資深護理師</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 見證 3：全職媽媽 -->
+        <div class="bg-paper-50 rounded-2xl p-7 border border-forest-900/10 shadow-sm flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-gold-500 text-sm">
+              ★★★★★
+            </div>
+            <p class="text-forest-900/85 text-base leading-relaxed">
+              「過了 40 歲後一聞到專櫃香水就頭暈，但這瓶純木質跟艾草的味道非常乾淨自然！有時候忙家務覺得心裡一把無名火快上來，轉身去噴一下聞到森林木頭香，情緒真的會瞬間降溫很多。」
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-forest-900/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-900 text-gold-400 font-serif font-bold flex items-center justify-center text-sm">
+              張太太
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">張太太｜45 歲</p>
+              <p class="text-xs text-forest-900/60">二寶全職媽媽</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. 底部 LINE 專屬導流區塊 (LINE CTA Banner & Footer)
+  ====================================================================== -->
+  <section id="line-cta" class="py-16 sm:py-24 bg-paper-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-forest-900 text-paper-50 p-8 sm:p-12 lg:p-14 border-2 border-gold-500/50 shadow-2xl text-center relative overflow-hidden">
+        <!-- 背景柔和裝飾圓 -->
+        <div class="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-6">
+          <span class="inline-block px-4 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs tracking-[0.2em]">
+            LINE 專屬一對一服務
+          </span>
+
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
+            想把台灣森林帶在身邊？
+          </h2>
+
+          <p class="text-paper-100/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            加入氣場覺官方 LINE，一對一專人為您詳細介紹香氣層次與優惠組合，並為您安排出貨<span class="text-gold-400 font-medium">（支援全台超商取貨付款）</span>。
+          </p>
+
+          <!-- 雙按鈕行動區 -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://line.me/R/ti/p/@qichangjue" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-line-500 hover:bg-line-600 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 active:scale-95">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span>開啟 LINE 好友連結</span>
+            </a>
+
+            <button onclick="copyLineId()" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-950/70 hover:bg-forest-950 text-paper-50 border border-gold-500/50 px-6 py-4 rounded-2xl text-base transition-all active:scale-95">
+              <span>一鍵複製 LINE ID：</span>
+              <strong class="text-gold-400 tracking-wider">@qichangjue</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 Footer -->
+  <footer class="bg-forest-950 text-paper-200/70 py-12 border-t border-gold-500/20 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-4">
+      <p class="font-serif text-lg text-paper-50 tracking-[0.2em]">氣場覺 Aura Sense</p>
+      <p class="text-xs sm:text-sm leading-relaxed text-paper-200/75">
+        氣場覺空間香氛噴霧｜容量：100ml｜台灣合格生技廠製造｜有效期間：3 年
+      </p>
+      <div class="max-w-2xl mx-auto pt-2 border-t border-paper-50/10">
+        <p class="text-[11px] sm:text-xs text-paper-200/50 leading-relaxed">
+          ※ 使用注意事項：本產品為環境芳香淨化用品，非化妝品亦非醫療用途，使用感受因人而異。請勿直接噴灑於人體肌膚或寵物身上，僅供空間與衣物織品外部使用，請置於陰涼乾燥處避免陽光直射。
+        </p>
+      </div>
+      <p class="text-[11px] text-paper-200/40 pt-2">
+        © 2026 氣場覺 Aura Sense. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 右下角固定懸浮 LINE 線上諮詢按鈕 -->
+  <a href="https://line.me/R/ti/p/@qichangjue" target="_blank" rel="noopener noreferrer"
+     aria-label="LINE 線上諮詢"
+     class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 bg-line-500 hover:bg-line-600 text-white font-medium px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_25px_rgba(6,199,85,0.4)] transition-transform hover:scale-105 active:scale-95">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+    </svg>
+    <span class="text-sm sm:text-base">LINE 線上諮詢</span>
+  </a>
+
+  <!-- 複製成功提示 Toast (取代 alert) -->
+  <div id="copy-toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-forest-900 text-paper-50 border border-gold-500 px-6 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+    <span class="text-line-500">✓</span>
+    <span>已複製 LINE ID：@qichangjue，歡迎前往加入好友！</span>
+  </div>
+
+  <!-- 互動腳本：一鍵複製與使用情境切換 -->
+  <script>
+    // 1. 一鍵複製 LINE ID 功能 (相容 iFrame 與手機瀏覽器)
+    function copyLineId() {
+      const lineId = '@qichangjue';
+      const tempInput = document.createElement('input');
+      tempInput.value = lineId;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        console.error('複製失敗', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast() {
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      }, 3000);
+    }
+
+    // 2. 四大日常使用情境資料與切換邏輯
+    const ritualsData = [
+      {
+        badge: '情境一｜出國旅遊與商務外宿',
+        title: '一打開飯店房門，先把陌生冷氣味換成熟悉的台灣森林',
+        desc: '出國玩或出差住飯店，最怕一推開門迎面而來的空調悶味、或是換了環境導致晚上認床翻來覆去。放好行李第一件事，對著房間空氣與床單上方輕噴兩下，肖楠與檜木的沉穩木質調瞬間讓陌生空間變得安心熟悉。',
+        tip: '進房時朝房間中央與窗簾噴灑 2–3 下；睡前 10 分鐘往枕頭上方約 30 公分處輕噴 1–2 下，無酒精配方不留水漬。',
+        icon: '🏨',
+        quote: '「行李箱裡一定要留一個位置給它，住飯店真的安心很多。」'
+      },
+      {
+        badge: '情境二｜睡前大腦關機儀式',
+        title: '身體明明很累，腦袋卻停不下來？給自己 3 分鐘嗅覺開關',
+        desc: '忙碌了一整天躺在床上，腦海裡還在反覆想著明天的家務與工作瑣事。關掉房間主燈只留一盞小夜燈，往枕頭上方輕噴兩下，用純粹的艾草與薰衣草木質清香配合深呼吸，提醒大腦：「今天的任務全部結束了。」',
+        tip: '睡前關燈後，朝枕頭上方與被窩周圍按壓 2 下，閉上眼睛做 3 次「深吸 4 秒、慢吐 6 秒」的呼吸節奏。',
+        icon: '🌙',
+        quote: '「沒有化學香水的刺鼻酒精味，聞著木頭香很快就靜下來了。」'
+      },
+      {
+        badge: '情境三｜進出人多場所與角色切換',
+        title: '進家門前先在玄關或車上停留 30 秒，把疲憊留在門外',
+        desc: '在外面忙了一整天、或是剛去完醫院與擁擠的捷運站，總覺得把外面的沉重悶氣一起帶回家。進家門前，在玄關或停好車的駕駛座上對著外套與周圍噴兩下，幫自己劃出一道清晰的情緒邊界。',
+        tip: '進門脫鞋時對著大衣外套與玄關空氣按壓 2 下，用台灣艾草與肖楠的潔淨感迎接回家的放鬆時光。',
+        icon: '🏠',
+        quote: '「每天下班上車第一件事就是噴兩下，把外面的煩躁隔絕在外面。」'
+      },
+      {
+        badge: '情境四｜居家空間無煙淨化',
+        title: '不用點香把家裡弄得烏煙瘴氣，隨時讓空氣保持乾淨清透',
+        desc: '下雨天窗戶緊閉、冷氣房吹整天，或是家裡氣氛有點沉悶時，不需要傳統點火燒香煙燻，只要在客廳角落或書房輕輕噴灑，細緻微米水霧立刻帶來如雨後森林般的清新空氣。',
+        tip: '早晨開窗通風後，或午後覺得室內空氣沉悶時，朝客廳與臥室空間按壓 3–4 下（請避開毛小孩直接噴灑）。',
+        icon: '🌿',
+        quote: '「不用煙燻也不怕嗆到家人，全家人呼吸都變順暢了。」'
+      }
+    ];
+
+    function selectRitual(index) {
+      // 更新按鈕樣式
+      const buttons = document.querySelectorAll('.ritual-btn');
+      buttons.forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.remove('bg-paper-50', 'text-forest-900', 'border-forest-900/15');
+          btn.classList.add('bg-forest-900', 'text-paper-50', 'border-forest-900', 'shadow-md');
+        } else {
+          btn.classList.remove('bg-forest-900', 'text-paper-50', 'border-forest-900', 'shadow-md');
+          btn.classList.add('bg-paper-50', 'text-forest-900', 'border-forest-900/15');
+        }
+      });
+
+      // 更新內容區文字
+      const data = ritualsData[index];
+      document.getElementById('ritual-badge').textContent = data.badge;
+      document.getElementById('ritual-title').textContent = data.title;
+      document.getElementById('ritual-desc').textContent = data.desc;
+      document.getElementById('ritual-tip').textContent = data.tip;
+      document.getElementById('ritual-icon').textContent = data.icon;
+      document.getElementById('ritual-quote').textContent = data.quote;
+    }
+  </script>
+</body>
+</html>
